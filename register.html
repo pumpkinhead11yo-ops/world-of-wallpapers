@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Регистрация - World of Wallpaper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style_register.css">
+</head>
+<body>
+<div class="loading-screen hidden" id="loadingScreen">
+<div class="loading-progress-container">
+<div class="loading-progress-bar" id="progressBar"></div>
+</div>
+<div class="loading-center">
+<div class="loading-spinner"></div>
+<div class="loading-text">Загрузка...</div>
+</div>
+</div>
+
+<div class="flashlight" id="flashlight"></div>
+
+<div class="auth-page">
+<div class="auth-container">
+<div class="auth-back">
+<a href="index.html">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M15 10H5M5 10L10 15M5 10L10 5"/>
+</svg>
+На главную
+</a>
+</div>
+
+<div class="auth-box">
+<div class="auth-header">
+<img src="UI/Лого.svg" alt="WOW" class="auth-logo">
+<h1>Регистрация</h1>
+</div>
+
+<form id="registerForm" class="auth-form">
+<div class="form-group">
+    <input type="text" id="login" name="login" required placeholder="Придумайте логин">
+</div>
+
+<div class="form-group">
+    <input type="email" id="email" name="email" required placeholder="Введите email">
+</div>
+
+<div class="form-group">
+    <input type="password" id="password" name="password" required placeholder="Придумайте пароль">
+</div>
+
+<div class="form-group">
+    <input type="password" id="confirm-password" name="confirm-password" required placeholder="Повторите пароль">
+</div>
+
+<div class="checkbox-group">
+    <input type="checkbox" id="terms" required>
+    <label for="terms">Я принимаю условия <a href="terms.html">пользовательского соглашения</a></label>
+</div>
+
+<button type="submit" class="btn-primary">Зарегистрироваться</button>
+</form>
+
+<div class="auth-footer">
+<span>Есть аккаунт?</span>
+<a href="login.html">Вход</a>
+</div>
+</div>
+</div>
+</div>
+<script src="script_register.js"></script>
+</body>
+</html>

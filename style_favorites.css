@@ -1,0 +1,49 @@
+body {
+padding-top: 80px;
+}
+
+.favorites-page {
+padding: 30px 40px;
+margin-left: 220px;
+}
+
+.favorites-header {
+display: flex;
+align-items: center;
+gap: 15px;
+margin-bottom: 30px;
+}
+
+.favorites-header h1 {
+font-size: 28px;
+font-weight: 500;
+color: white;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.favorites-header h1 svg {
+width: 28px;
+height: 28px;
+}
+
+.favorites-empty {
+text-align: center;
+padding: 60px 20px;
+color: rgba(255, 255, 255, 0.5);
+font-size: 16px;
+}
+
+.favorites-empty svg {
+width: 60px;
+height: 60px;
+margin-bottom: 20px;
+opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+.favorites-page {
+margin-left: 0;
+}
+}

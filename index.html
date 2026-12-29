@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World of Wallpaper - Поиск обоев для компьютера</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen">
+<div class="loading-progress-container">
+<div class="loading-progress-bar" id="progressBar"></div>
+</div>
+<div class="loading-center">
+<div class="loading-spinner"></div>
+<div class="loading-text">Загрузка...</div>
+</div>
+</div>
+
+<div class="flashlight" id="flashlight"></div>
+
+<header class="header">
+<button class="burger-menu" id="burgerMenu">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<div class="logo">
+<img src="UI/Лого.svg" alt="WOW" class="logo-img">
+</div>
+
+<div class="search-container">
+<input type="text" class="search-input" id="searchInput" placeholder="Поиск обоев...">
+<button class="search-btn" id="searchBtn">
+    <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
+        <circle cx="9.625" cy="9.62496" r="7" stroke="#636868" stroke-width="1.5"/>
+        <path d="M14.4375 14.8382L18.8125 19.2132" stroke="#636868" stroke-width="1.5"/>
+    </svg>
+</button>
+</div>
+
+<div class="header-actions">
+<div class="cubes-balance" id="cubesBalance" onclick="openQuizModal()">
+    <div id="quantum-cube-container"></div>
+    <span class="cubes-count" id="cubesCount">0</span>
+</div>
+<button class="favorites-btn" id="favoritesBtn">
+    <img src="UI/Love (1).svg" alt="Избранное" width="20" height="20">
+    <span class="favorites-count" id="favoritesCount">0</span>
+</button>
+<button class="user-btn" id="userBtn">
+<div class="user-avatar" id="userAvatar">
+<svg class="icon-profile" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <circle cx="10" cy="7" r="3" stroke="#636868" stroke-width="1.5"/>
+    <path d="M4 17C4 14 7 12 10 12C13 12 16 14 16 17" stroke="#636868" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+<svg class="icon-logout" width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="16 17 21 12 16 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="21" y1="12" x2="9" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</div>
+</button>
+</div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+<div class="mobile-nav-content">
+<div class="mobile-nav-header">
+    <img src="UI/Лого.svg" alt="WOW" class="mobile-logo">
+    <button class="mobile-nav-close" id="closeMobileNav">&times;</button>
+</div>
+<div class="mobile-nav-links">
+    <a href="index.html">Главная</a>
+    <a href="login.html">Вход</a>
+    <a href="register.html">Регистрация</a>
+</div>
+<div class="mobile-filters">
+    <span class="filter-label">Цвет:</span>
+    <div class="mobile-color-filters" id="mobileColorFilters"></div>
+    <span class="filter-label">Категории:</span>
+    <div class="mobile-category-filters" id="mobileCategoryFilters"></div>
+    <span class="filter-label">Тип:</span>
+    <div class="mobile-type-filters" id="mobileTypeFilters"></div>
+</div>
+</div>
+</nav>
+
+<aside class="sidebar">
+<div class="filters-section">
+<div class="color-filters" id="colorFilters">
+    <span class="filter-label">Цвет:</span>
+    <button class="color-filter active" data-color="all"></button>
+    <button class="color-filter" data-color="red"></button>
+    <button class="color-filter" data-color="orange"></button>
+    <button class="color-filter" data-color="yellow"></button>
+    <button class="color-filter" data-color="green"></button>
+    <button class="color-filter" data-color="cyan"></button>
+    <button class="color-filter" data-color="white"></button>
+    <button class="color-filter" data-color="purple"></button>
+    <button class="color-filter" data-color="pink"></button>
+    <button class="color-filter" data-color="blue"></button>
+    <button class="color-filter" data-color="black"></button>
+    <button class="color-filter" data-color="brown"></button>
+</div>
+
+<div class="category-filters" id="categoryFilters">
+    <span class="filter-label">Категории:</span>
+</div>
+
+<div class="type-filters" id="typeFilters">
+    <span class="filter-label">Тип:</span>
+</div>
+</div>
+</aside>
+
+<main class="main-content">
+<section class="wallpapers-grid" id="wallpapersGrid">
+</section>
+
+<div class="load-more-container" id="loadMoreContainer">
+<button class="load-more-btn" id="loadMoreBtn">Показать ещё</button>
+</div>
+</main>
+
+<div class="modal" id="favoritesModal">
+<div class="modal-content">
+<div class="modal-header">
+    <h2>Избранное</h2>
+    <button class="modal-close" id="closeFavoritesModal">&times;</button>
+</div>
+<div class="modal-body" id="favoritesGrid">
+</div>
+</div>
+</div>
+
+<div class="modal" id="loginModal">
+<div class="modal-content modal-login">
+<div class="modal-header">
+    <h2>Вход</h2>
+    <button class="modal-close" id="closeLoginModal">&times;</button>
+</div>
+<div class="modal-body">
+    <form class="login-form" id="loginForm">
+        <input type="text" placeholder="Логин" class="login-input" id="loginInput" required>
+        <input type="password" placeholder="Пароль" class="login-input" id="passwordInput" required>
+        <button type="submit" class="login-submit">Войти</button>
+    </form>
+    <div class="user-info hidden" id="userInfo">
+        <p>Добро пожаловать, <span id="userName"></span>!</p>
+        <button class="logout-btn" id="logoutBtn">Выйти</button>
+    </div>
+</div>
+</div>
+</div>
+
+<div class="modal" id="quizModal">
+<div class="modal-content modal-quiz">
+<div class="modal-header">
+    <h2>Викторина</h2>
+    <button class="modal-close" id="closeQuizModal">&times;</button>
+</div>
+<div class="modal-body">
+    <div class="quiz-info">
+        <p>Отвечайте правильно и зарабатывайте кубики!</p>
+        <div class="quiz-reward">+5 за правильный ответ</div>
+    </div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-result" id="quizResult"></div>
+    <button class="quiz-next-btn hidden" id="quizNextBtn">Следующий вопрос</button>
+</div>
+</div>
+</div>
+
+<div class="modal" id="imageModal">
+<div class="modal-content modal-image">
+<button class="modal-close" id="closeImageModal">&times;</button>
+<div class="modal-image-container" id="modalImageContainer">
+</div>
+</div>
+</div>
+<div class="modal modal-premium" id="premiumModal">
+<div class="modal-content">
+<div class="modal-header">
+    <h2>Премиум обои</h2>
+    <button class="modal-close" id="closePremiumModal">&times;</button>
+</div>
+<div class="modal-body" id="premiumModalBody">
+</div>
+</div>
+</div>
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Избранное - World of Wallpaper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style_card.css">
+<style>
+body {
+padding-top: 80px;
+}
+
+.favorites-page {
+padding: 30px 40px;
+margin-left: 220px;
+}
+
+.favorites-header {
+display: flex;
+align-items: center;
+gap: 15px;
+margin-bottom: 30px;
+}
+
+.favorites-header h1 {
+font-size: 28px;
+font-weight: 500;
+color: white;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.favorites-header h1 svg {
+width: 28px;
+height: 28px;
+}
+
+.favorites-empty {
+text-align: center;
+padding: 60px 20px;
+color: rgba(255, 255, 255, 0.5);
+font-size: 16px;
+}
+
+.favorites-empty svg {
+width: 60px;
+height: 60px;
+margin-bottom: 20px;
+opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+.favorites-page {
+    margin-left: 0;
+}
+}
+</style>
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen">
+<div class="loading-progress-container">
+<div class="loading-progress-bar" id="progressBar"></div>
+</div>
+<div class="loading-center">
+<div class="loading-spinner"></div>
+<div class="loading-text">Загрузка...</div>
+</div>
+</div>
+
+<div class="flashlight" id="flashlight"></div>
+
+<header class="header">
+<div class="logo" onclick="window.location.href='index.html'">
+<img src="UI/Лого.svg" alt="WOW" class="logo-img">
+</div>
+
+<div class="search-container">
+<input type="text" class="search-input" id="searchInput" placeholder="Поиск обоев...">
+<button class="search-btn" id="searchBtn">
+    <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
+        <circle cx="9.625" cy="9.62496" r="7" stroke="#636868" stroke-width="1.5"/>
+        <path d="M14.4375 14.8382L18.8125 19.2132" stroke="#636868" stroke-width="1.5"/>
+    </svg>
+</button>
+</div>
+
+<div class="header-actions">
+<button class="favorites-btn" id="favoritesBtn">
+    <img src="UI/Love (1).svg" alt="Избранное" width="20" height="20">
+    <span class="favorites-count" id="favoritesCount">0</span>
+</button>
+<button class="user-btn" id="userBtn">
+<div class="user-avatar" id="userAvatar">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <circle cx="10" cy="7" r="3" stroke="#636868" stroke-width="1.5"/>
+    <path d="M4 17C4 14 7 12 10 12C13 12 16 14 16 17" stroke="#636868" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+</div>
+</button>
+</div>
+</header>
+
+<aside class="sidebar">
+<section class="recommended-section">
+<h3 class="recommended-title">Вам могут понравиться</h3>
+<div class="recommended-grid" id="recommendedGrid">
+</div>
+</section>
+</aside>
+
+<main class="favorites-page">
+<div class="favorites-header">
+<h1>
+    <svg viewBox="0 0 24 24" fill="#7E53FF">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    Избранное
+</h1>
+</div>
+
+<section class="wallpapers-grid" id="favoritesGrid">
+</section>
+
+<div class="favorites-empty hidden" id="favoritesEmpty">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+</svg>
+<p>У вас пока нет избранных обоев</p>
+<a href="index.html" class="catalog-link">Перейти к каталогу</a>
+</div>
+</main>
+
+<script src="script.js"></script>
+<script src="script_favorites.js"></script>
+</body>
+</html>
